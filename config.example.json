@@ -1,0 +1,22 @@
+{
+  "calendars": [
+    {
+      "id": "you@example.com",
+      "label": "Me"
+    }
+  ],
+  "shopify": true,
+  "auto_refresh": false,
+  "posters": {},
+  "publish": false,
+  "public_panels": [
+    "store",
+    "agents"
+  ],
+  "public_numbers": {},
+  "publish_to": {
+    "repo": "you/your-repo",
+    "git_name": "you",
+    "git_email": "you@users.noreply.github.com"
+  }
+}

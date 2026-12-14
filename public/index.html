@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- ✍️ Claude · 2026-12-15 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Board">
+<link rel="manifest" href="manifest.json">
+<title>Whiteboard</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <h1 id="clock">–</h1>
+    <span id="date"></span>
+    <span id="health">Loading…</span>
+  </header>
+  <section id="week" class="panel"><h2>This week <small id="cal-age"></small></h2><div id="week-body"></div></section>
+  <section id="tasks" class="panel"><h2>To do</h2><div id="tasks-body"></div></section>
+  <section id="snifari" class="panel"><h2>Snifari <small id="store-age"></small></h2><div id="store-body"></div></section>
+  <section id="agents" aria-label="Agents"></section>
+</div>
+<script type="module" src="board.js"></script>
+</body>
+</html>

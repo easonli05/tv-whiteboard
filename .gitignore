@@ -1,0 +1,6 @@
+config.json
+cache/
+cards/
+logs/
+__pycache__/
+public/office-model.js
