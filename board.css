@@ -1,0 +1,64 @@
+/* ✍️ Claude · 2026-12-15. One unit, --u, is 1% of the screen height: mirrored to a TV the iPad's
+   height becomes the TV's height, so 2.2u text is about 24px on a 1080p screen. */
+:root { --u: min(1vh, 0.7vw); --ink: #15181d; --soft: #565e6b; --paper: #f4f5f2; --card: #fff; --line: #d9dcd6;
+  --ruby: #b8264a; --grok: #1f6f8b; --other: #6b5bb5; --good: #1d7a46; --warn: #9a5b00; --bad: #b3261e; --busy: #1b5fc1; }
+@supports (height: 1dvh) { :root { --u: min(1dvh, 0.7vw); } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--paper); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; -webkit-user-select: none; user-select: none; }
+body { display: flex; align-items: center; justify-content: center; }
+#stage { width: 100vw; height: 100vh; height: 100dvh; padding: calc(1.6 * var(--u));
+  display: grid; gap: calc(1.2 * var(--u)); grid-template-columns: minmax(0, 40fr) minmax(0, 30fr) minmax(0, 30fr);
+  grid-template-rows: auto minmax(0, 43fr) minmax(0, 57fr); font-size: calc(2.2 * var(--u)); line-height: 1.25; }
+/* ?wide: a 16:9 board inside the iPad screen, for a TV whose zoom setting crops the rest away. */
+body.wide { background: #000; }
+body.wide { --u: min(1vh, 0.5625vw); }
+body.wide #stage { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); background: var(--paper); }
+
+header { grid-column: 1 / -1; display: flex; align-items: baseline; gap: calc(2 * var(--u)); }
+h1 { font-size: calc(6 * var(--u)); line-height: 1; font-variant-numeric: tabular-nums; }
+#date { font-size: calc(3.2 * var(--u)); color: var(--soft); }
+#health { margin-left: auto; color: var(--soft); }
+#health.bad { color: var(--bad); font-weight: 700; }
+h2 { font-size: calc(2.8 * var(--u)); margin-bottom: calc(0.8 * var(--u)); display: flex; justify-content: space-between; align-items: baseline; }
+small { font-size: calc(1.8 * var(--u)); font-weight: 400; color: var(--soft); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: calc(1.4 * var(--u)); padding: calc(1.3 * var(--u)); overflow: hidden; min-height: 0; }
+.clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note { color: var(--soft); }
+.problem { color: var(--bad); }
+
+.day { display: grid; grid-template-columns: calc(9.5 * var(--u)) minmax(0, 1fr); border-top: 1px solid var(--line); padding: calc(0.2 * var(--u)) 0; line-height: 1.2; }
+.day.today { background: #fff1c9; }
+.day.past { opacity: 0.45; }
+.day b { padding-left: calc(0.4 * var(--u)); }
+.banner { background: #e5edf7; border-radius: calc(0.6 * var(--u)); padding: calc(0.5 * var(--u)) calc(0.8 * var(--u)); margin-bottom: calc(0.6 * var(--u)); }
+
+.task { border-top: 1px solid var(--line); padding: calc(0.6 * var(--u)) 0; }
+.task .clip { font-size: calc(2.5 * var(--u)); }
+h3 { font-size: calc(2.2 * var(--u)); color: var(--warn); margin-top: calc(1.2 * var(--u)); }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1 * var(--u)); }
+.stat strong { display: block; font-size: calc(5.2 * var(--u)); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--soft); }
+
+#agents { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: calc(0.9 * var(--u)); min-height: 0; }
+.agent { background: var(--card); border: 1px solid var(--line); border-top: calc(0.8 * var(--u)) solid var(--team); border-radius: calc(1 * var(--u));
+  padding: calc(0.5 * var(--u)) calc(0.9 * var(--u)); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.agent.ruby { --team: var(--ruby); } .agent.grok { --team: var(--grok); } .agent.other { --team: var(--other); }
+.agent .top { display: flex; justify-content: space-between; align-items: baseline; gap: calc(0.5 * var(--u)); }
+.agent .name { font-weight: 700; font-size: calc(2.5 * var(--u)); }
+.pill { font-size: calc(1.9 * var(--u)); font-weight: 700; color: var(--soft); white-space: nowrap; }
+.pill.working, .pill.thinking { color: var(--busy); } .pill.done { color: var(--good); }
+.pill.waiting { color: var(--warn); } .pill.blocked, .pill.error { color: var(--bad); }
+.nums div { display: flex; align-items: baseline; gap: calc(0.6 * var(--u)); white-space: nowrap; line-height: 1.15; }
+.nums strong { font-size: calc(2.7 * var(--u)); font-variant-numeric: tabular-nums; }
+.nums span { font-size: calc(1.8 * var(--u)); color: var(--soft); overflow: hidden; text-overflow: ellipsis; }
+.agent .said { font-size: calc(1.8 * var(--u)); }
+.agent .when { margin-top: auto; font-size: calc(1.6 * var(--u)); color: var(--soft); }
+.agent .old { opacity: 0.45; }
+
+[hidden] { display: none !important; }
+/* The public copy shows fewer panels: the store takes the whole row. */
+#week[hidden] ~ #tasks[hidden] ~ #snifari { grid-column: 1 / -1; }
+#week[hidden] ~ #tasks[hidden] ~ #snifari .stats { grid-template-columns: repeat(6, 1fr); }
+#stage:has(#week[hidden]):has(#tasks[hidden]) { grid-template-rows: auto auto minmax(0, 1fr); }
